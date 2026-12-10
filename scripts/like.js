@@ -14,28 +14,20 @@ const iconButtonArray = document.querySelectorAll('.card__icon-button');
 
 iconButtonArray.forEach((iconButton, index) => {
   iconButton.onclick = () =>
-    toggleIsLiked(likeHeartArray[index], likeButtonArray[index]);
+    toggleIsLiked(likeHeartArray[index], likeButtonArray[index], iconButton);
 });
 
 likeButtonArray.forEach((button, index) => {
-  button.onclick = () => toggleIsLiked(likeHeartArray[index], button);
+  button.onclick = () => toggleIsLiked(likeHeartArray[index], button, iconButtonArray[index]);
 });
 
-function toggleIsLiked(heart, button) {
-  heart.classList.toggle('is-liked');
-  setButtonText(heart, button);
-}
+function toggleIsLiked(heart, button, iconButton) {
+  const isLiked = heart.classList.toggle('is-liked');
+  button.setAttribute('aria-pressed', String(isLiked));
+  iconButton.setAttribute('aria-pressed', String(isLiked));
 
-function setButtonText(heart, button) {
-  if ([...heart.classList].includes('is-liked')) {
-    setTimeout(
-      () => (button.querySelector('.button__text').textContent = 'Unlike'),
-      500
-    );
-  } else {
-    setTimeout(
-      () => (button.querySelector('.button__text').textContent = 'Like'),
-      500
-    );
-  }
+  setTimeout(() => {
+    const text = button.querySelector('.button__text');
+    text.textContent = heart.classList.contains('is-liked') ? 'Unlike' : 'Like';
+  }, 500);
 }
